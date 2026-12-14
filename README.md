@@ -1,16 +1,61 @@
-# React + Vite
+# E-commerce Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React storefront and administration interface for a full-stack e-commerce project, paired with the [Laravel backend](https://github.com/SaudipJana/ecommerce-backend).
 
-Currently, two official plugins are available:
+![React](https://img.shields.io/badge/React-19-087EA4)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+| Customer storefront | Administration interface |
+| --- | --- |
+| Home, product catalog and product details | Admin sign-in and dashboard |
+| Category and brand filtering | Category and brand management |
+| Shopping cart and checkout | Product creation and editing |
+| Registration, login and profile | Order list and details |
+| Order history and confirmation | Shipping settings |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The application uses React Router for navigation, separate customer and administrator authentication contexts, a cart context, form handling and toast notifications. Checkout integrates Stripe Elements; successful payment processing depends on the backend and appropriate test configuration.
 
-## Expanding the ESLint configuration
+## Technology
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React 19, Vite 7, React Router, React Bootstrap, Bootstrap, SCSS, React Hook Form, React Toastify and Stripe.js.
+
+## Getting started
+
+Requires Node.js 20.19+ or 22.12+ and npm. Start the [backend API](https://github.com/SaudipJana/ecommerce-backend) first.
+
+```bash
+git clone https://github.com/SaudipJana/ecommerce-frontend.git
+cd ecommerce-frontend
+npm install
+```
+
+Review `src/components/common/http.jsx` and configure its API base URL to match your Laravel backend (normally `http://127.0.0.1:8000/api`). Use your own Stripe **test-mode publishable key** if exercising checkout. Never place a Stripe secret key in frontend code.
+
+```bash
+npm run dev
+```
+
+Open the URL printed by Vite.
+
+```bash
+npm run build
+npm run lint
+```
+
+## Architecture
+
+```text
+React Router → Storefront / Admin pages → API requests → Laravel backend
+                 Auth and Cart contexts
+```
+
+`src/App.jsx` defines routes, `src/main.jsx` initializes the providers, and `src/components/` contains customer and administration views. The API configuration lives in `src/components/common/http.jsx`.
+
+## Status and limitations
+
+This is a portfolio project under development, not a production store. Verify backend authorization, checkout, payment handling, CORS and configuration before deployment. Do not use real card data in development. No live payment success, deployment or verified build is claimed here.
+
+[Backend repository](https://github.com/SaudipJana/ecommerce-backend) · [Developer profile](https://github.com/SaudipJana)
